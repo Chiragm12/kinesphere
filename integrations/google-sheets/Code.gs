@@ -11,6 +11,10 @@
  */
 
 const TIME_ZONE = "Asia/Kolkata";
+/** Logo shown at the top of the notification email. It is served from the
+    website's public folder (public/email-logo.png); when the site moves to
+    www.kinesphere.in, change the domain here and publish a new version. */
+const LOGO_URL = "https://kinesphere.vercel.app/email-logo.png";
 const STATUSES = ["New", "Contacted", "Booked", "Closed"];
 /** Written into the Sheet for any question the visitor left blank. */
 const BLANK = "NA";
@@ -185,77 +189,103 @@ function notify(cfg, f, received, sheet, row) {
   const link = `${sheet.getParent().getUrl()}#gid=${sheet.getSheetId()}&range=A${row}`;
   const rows = cfg.fields.filter(([key]) => f[key]);
   // Name, phone and email are shown up top; everything else goes in the table.
-  const details = rows.filter(([key]) => !["name", "phone", "email"].includes(key));
+  // The appointment date and time get their own highlighted card (below).
+  const details = rows.filter(([key]) => !["name", "phone", "email", "date", "time"].includes(key));
 
   const phoneDigits = String(f.phone || "").replace(/\D/g, "");
   const waNumber = phoneDigits.length === 10 ? "91" + phoneDigits : phoneDigits.length >= 11 ? phoneDigits : "";
   const hasEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email);
 
-  const NAVY = "#080D14";
+  const INK = "#14181f";
+  const MUTED = "#6b7280";
+  const LINE = "#e8eaed";
   const LIME = "#B2F52D";
-  const MUTED = "#7a8594";
-  const button = (href, label, bg, fg) =>
-    `<a href="${esc(href)}" style="display:inline-block;margin:0 8px 8px 0;padding:10px 18px;border-radius:999px;` +
-    `background:${bg};color:${fg};font-size:13px;font-weight:bold;text-decoration:none">${esc(label)}</a>`;
-  const contactLine = (label, inner) =>
-    `<div style="margin:2px 0;font-size:14px;color:${NAVY}"><span style="display:inline-block;width:56px;color:${MUTED};font-size:12px">${label}</span>${inner}</div>`;
+  const NAVY = "#080D14";
+  const SANS = "-apple-system,'Segoe UI',Helvetica,Arial,sans-serif";
+  const SERIF = "Georgia,'Times New Roman',serif";
+  // Links keep the ink colour and no underline, so numbers and addresses read as plain text.
+  const plain = `color:${INK};text-decoration:none`;
 
+  // "98765 43210" or "+919876543210" -> "+91 98765 43210".
+  const p10 = phoneDigits.length === 12 && phoneDigits.startsWith("91") ? phoneDigits.slice(2) : phoneDigits;
+  const phoneShown = p10.length === 10 ? `+91 ${p10.slice(0, 5)} ${p10.slice(5)}` : f.phone;
+
+  const contactCell = (label, inner) =>
+    `<div style="display:inline-block;vertical-align:top;margin:0 32px 10px 0;white-space:nowrap"><div style="font-size:12px;color:${MUTED}">${label}</div>` +
+    `<div style="font-size:16px;margin-top:3px">${inner}</div></div>`;
   const contact =
-    (f.phone
-      ? contactLine(
-          "Phone",
-          waNumber
-            ? `<a href="tel:+${esc(waNumber)}" style="color:${NAVY};font-weight:bold;text-decoration:none">${esc(f.phone)}</a>`
-            : `<b>${esc(f.phone)}</b>`,
-        )
-      : "") +
-    (hasEmail
-      ? contactLine("Email", `<a href="mailto:${esc(f.email)}" style="color:${NAVY};font-weight:bold;text-decoration:none">${esc(f.email)}</a>`)
-      : f.email
-        ? contactLine("Email", `<b>${esc(f.email)}</b>`)
-        : "");
+    f.phone || f.email
+      ? `<div style="margin:18px 0 0">` +
+        (f.phone
+          ? contactCell("Phone", waNumber ? `<a href="tel:+${esc(waNumber)}" style="${plain}">${esc(phoneShown)}</a>` : esc(phoneShown))
+          : "") +
+        (f.email
+          ? contactCell("Email", hasEmail ? `<a href="mailto:${esc(f.email)}" style="${plain}">${esc(f.email)}</a>` : esc(f.email))
+          : "") +
+        `</div>`
+      : "";
 
-  const actions =
-    (waNumber ? button(`https://wa.me/${waNumber}`, "Reply on WhatsApp", LIME, NAVY) : "") +
-    (hasEmail ? button(`mailto:${f.email}`, "Reply by email", NAVY, "#ffffff") : "");
+  // The date and time the visitor asked for (booking form): the first thing you read.
+  const slotCell = (label, value) =>
+    `<div style="display:inline-block;vertical-align:top;margin:0 30px 12px 0;white-space:nowrap"><div style="font-size:12px;color:#55631f">${label}</div>` +
+    `<div style="font-family:${SERIF};font-size:23px;line-height:1.2;margin-top:4px">${esc(value)}</div></div>`;
+  const slot =
+    f.date || f.time
+      ? `<div style="margin:26px 0 0;padding:16px 8px 4px 20px;background:#f5f9e8;border-left:5px solid ${LIME};border-radius:0 8px 8px 0">` +
+        (f.date ? slotCell("Preferred date", f.date) : "") +
+        (f.time ? slotCell("Preferred time", f.time) : "") +
+        `</div>`
+      : "";
 
-  const detailRows = details
+  // The visitor's own words get a quote block instead of a table row.
+  const quoteKey = ["message", "notes"].find((k) => f[k]);
+  const quote = quoteKey
+    ? `<div style="margin:26px 0 0;padding:2px 0 2px 18px;border-left:3px solid #d9dde2">` +
+      `<div style="font-size:12px;color:${MUTED};margin-bottom:6px">${esc(cfg.fields.find(([k]) => k === quoteKey)[1])}</div>` +
+      `<div style="font-family:${SERIF};font-size:17px;line-height:1.55">${esc(f[quoteKey]).replace(/\n/g, "<br>")}</div></div>`
+    : "";
+
+  // Details as a tidy spec sheet: tinted label column, hairline rows, rounded frame.
+  const shown = details.filter(([key]) => key !== quoteKey);
+  const detailRows = shown
     .map(([key, title], i) => {
       const isLink = (key === "cvLink" || key === "link") && /^https:\/\//.test(f[key]);
-      const val = isLink ? `<a href="${esc(f[key])}" style="color:#0B3D91">${esc(f[key])}</a>` : esc(f[key]).replace(/\n/g, "<br>");
-      const bg = i % 2 ? "#ffffff" : "#f6f8fa";
+      const val = isLink ? `<a href="${esc(f[key])}" style="color:#0B3D91;text-decoration:none">${esc(f[key])}</a>` : esc(f[key]).replace(/\n/g, "<br>");
+      const rule = i < shown.length - 1 ? `border-bottom:1px solid ${LINE};` : "";
       return (
-        `<tr><td style="padding:10px 12px;background:${bg};width:34%;vertical-align:top;font-size:12px;color:${MUTED}">${esc(title)}</td>` +
-        `<td style="padding:10px 12px;background:${bg};vertical-align:top;font-size:14px;color:${NAVY};line-height:1.5">${val}</td></tr>`
+        `<tr><td valign="top" style="width:36%;padding:13px 16px;background:#f7f8fa;${rule}font-size:13px;line-height:20px;color:${MUTED}">${esc(title)}</td>` +
+        `<td valign="top" style="padding:13px 16px;${rule}font-size:15px;line-height:20px;color:${INK}">${val}</td></tr>`
       );
     })
     .join("");
 
+  const btn = (href, label, primary) =>
+    `<a href="${esc(href)}" style="display:inline-block;margin:0 10px 10px 0;padding:12px 22px;border-radius:8px;font-size:14px;font-weight:500;text-decoration:none;` +
+    (primary ? `background:${NAVY};color:#ffffff;border:1px solid ${NAVY}` : `background:#ffffff;color:${NAVY};border:1px solid #cdd3da`) +
+    `">${esc(label)}</a>`;
+  const buttons =
+    (waNumber ? btn(`https://wa.me/${waNumber}`, "Reply on WhatsApp", true) : "") +
+    (hasEmail ? btn(`mailto:${f.email}`, "Reply by email", !waNumber) : "");
+
   const html =
-    `<div style="background:#eef1f4;padding:24px 12px;font-family:Arial,Helvetica,sans-serif">` +
-    `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;margin:0 auto;background:#ffffff;border:1px solid #e1e6ec;border-radius:14px;overflow:hidden">` +
-    // header band
-    `<tr><td style="background:${NAVY};padding:16px 24px">` +
-    `<table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>` +
-    `<td style="color:#ffffff;font-size:13px;font-weight:bold;letter-spacing:4px">KINESPHERE</td>` +
-    `<td align="right"><span style="display:inline-block;background:${LIME};color:${NAVY};font-size:11px;font-weight:bold;padding:4px 10px;border-radius:999px">${esc(cfg.label)}</span></td>` +
-    `</tr></table></td></tr>` +
-    // who + how to reach them
-    `<tr><td style="padding:22px 24px 8px">` +
-    `<div style="font-size:12px;color:${MUTED}">${esc(when)}</div>` +
-    `<div style="font-size:22px;font-weight:bold;color:${NAVY};margin:4px 0 12px">${esc(f.name || f.company || "New enquiry")}</div>` +
+    `<div style="background:#f2f4f0;padding:28px 12px;font-family:${SANS};color:${INK}">` +
+    `<div style="max-width:560px;margin:0 auto;background:#ffffff;border:1px solid #e1e5df;border-top:5px solid ${LIME};border-radius:12px">` +
+    `<div style="padding:30px 28px 32px">` +
+    `<img src="${esc(LOGO_URL)}" width="165" alt="KINESPHERE" style="display:block;border:0;height:auto;margin:0 0 26px">` +
+    `<div style="font-size:13px;color:${MUTED}">${esc(cfg.label)} &middot; received ${esc(when)}</div>` +
+    `<div style="font-family:${SERIF};font-size:32px;line-height:1.15;margin:8px 0 0">${esc(f.name || f.company || "New enquiry")}</div>` +
     contact +
-    `<div style="margin-top:14px">${actions}</div>` +
-    `</td></tr>` +
-    // details
+    slot +
+    quote +
     (detailRows
-      ? `<tr><td style="padding:4px 24px 8px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border:1px solid #e1e6ec;border-radius:8px;border-collapse:separate;overflow:hidden">${detailRows}</table></td></tr>`
+      ? `<div style="margin:30px 0 10px;font-size:13px;color:${MUTED}">Details</div>` +
+        `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border:1px solid ${LINE};border-radius:10px;border-collapse:separate;border-spacing:0;overflow:hidden">${detailRows}</table>`
       : "") +
-    // footer
-    `<tr><td style="padding:12px 24px 24px">` +
-    button(link, "Open in the Sheet", "#ffffff", NAVY).replace("border-radius:999px;", "border-radius:999px;border:1px solid #cfd6de;") +
-    `<div style="font-size:12px;color:${MUTED};margin-top:4px">Set the Status to Contacted, Booked or Closed once you have replied.</div>` +
-    `</td></tr></table></div>`;
+    (buttons ? `<div style="margin:30px 0 0">${buttons}</div>` : "") +
+    `<div style="margin:${buttons ? "6px" : "30px"} 0 0;font-size:13px"><a href="${esc(link)}" style="color:${MUTED};text-decoration:none">Open in the Sheet &rarr;</a></div>` +
+    `</div></div>` +
+    `<div style="max-width:560px;margin:14px auto 0;text-align:center;font-size:12px;color:${MUTED}">Sent from the Kinesphere website. Set the Status in the Sheet once you have replied.</div>` +
+    `</div>`;
   const text =
     `${cfg.label} · ${when}\n\n` + rows.map(([key, title]) => `${title}: ${f[key]}`).join("\n") + `\n\nSheet: ${link}`;
 
