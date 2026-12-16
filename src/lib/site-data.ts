@@ -8,7 +8,7 @@ export const SITE_URL = "https://kinesphere.vercel.app";
     Looks like https://script.google.com/macros/s/AKfy…/exec. While empty, forms
     show a "couldn't send" message instead of pretending to succeed. */
 export const ENQUIRY_ENDPOINT =
-  "https://script.google.com/macros/s/AKfycbycPmz3w9jNWrItAS5DGThgtAnj0hF3pAzYGIcybCH4TlfBk9VEFFfxaTP_zsIquN7Sng/exec";
+  "https://script.google.com/macros/s/AKfycbwqozDmX9YZlPDtds-GpwKBCE5Y8hOlOYvEBM2KpoHYp65cUFU127FTnJFJZGgOp6Oqbw/exec";
 
 export const physioServices = [
   {
