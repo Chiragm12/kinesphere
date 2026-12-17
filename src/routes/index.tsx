@@ -11,6 +11,7 @@ import peopleBarbell from "@/assets/photos/people-barbell.jpg";
 import peopleBand from "@/assets/photos/people-band.jpg";
 import centrePsn from "@/assets/photos/centre-psn.jpg";
 import centreAdram from "@/assets/photos/centre-adram.jpg";
+import centreGurgaon from "@/assets/photos/centre-gurgaon.jpg";
 import teamGroup from "@/assets/photos/team-group.jpg";
 import drAbhijeet from "@/assets/photos/dr-abhijeet.jpg";
 import drBharti from "@/assets/photos/dr-bharti.jpg";
@@ -51,7 +52,7 @@ export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title: "Kinesphere: Recovery meets Performance | Bangalore" },
-      { name: "description", content: "Kinesphere is a physiotherapy & performance studio with centres at PSN and Adram, Bangalore, Gurgaon coming soon. Rehab, sports physio, and strength coaching, one thoughtful team." },
+      { name: "description", content: "Kinesphere is a physiotherapy & performance studio with centres at PSN and Adram in Bangalore and on Golf Course Road, Gurgaon. Rehab, sports physio, and strength coaching, one thoughtful team." },
       { property: "og:title", content: "Kinesphere: Recovery meets Performance" },
       { property: "og:description", content: "Most clinics fix pain. Most gyms push hard. We do both, thoughtfully." },
       { property: "og:url", content: `${SITE_URL}/` },
@@ -1119,7 +1120,7 @@ function Community() {
 const CENTRE_IMAGES: Record<string, string | null> = {
   psn: centrePsn, // gym floor photo; confirm it is the PSN centre
   adram: centreAdram, // Adaram centre paediatric room (client photo, Drive "Updated images")
-  gurgaon: null, // coming soon — swap for the Gurgaon centre photo later
+  gurgaon: centreGurgaon, // Golf Course Road centre (client image)
 };
 
 function LocationsMarquee() {
@@ -1141,7 +1142,7 @@ function LocationsMarquee() {
           </div>
           <Reveal delay={0.1}>
             <p className="text-muted-foreground max-w-sm md:text-right">
-              Two centres in Bangalore. Gurgaon is next.
+              Two centres in Bangalore, one in Gurgaon.
             </p>
           </Reveal>
         </div>
@@ -1221,30 +1222,32 @@ function CentreCard({ centre: c, img }: { centre: (typeof centres)[number]; img:
           ))}
         </ul>
         <div className="mt-auto pt-6 flex items-center gap-2">
-          {c.soon ? (
-            <a
-              href={`mailto:info@Kinesphere.in?subject=${encodeURIComponent("Notify me: Kinesphere Gurgaon")}`}
-              className="inline-flex items-center gap-2 h-10 px-4 rounded-full bg-foreground text-background text-sm font-medium hover:bg-accent hover:text-accent-foreground transition-colors"
-            >
-              Notify me <ArrowRight className="w-4 h-4" />
-            </a>
-          ) : (
-            <>
+          <>
+            {c.bookWhatsapp ? (
+              <a
+                href={`https://wa.me/919008449909?text=${encodeURIComponent(c.bookWhatsapp)}`}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-2 h-10 px-4 rounded-full bg-foreground text-background text-sm font-medium hover:bg-accent hover:text-accent-foreground transition-colors"
+              >
+                Book here <ArrowRight className="w-4 h-4" />
+              </a>
+            ) : (
               <BookButton className="inline-flex items-center gap-2 h-10 px-4 rounded-full bg-foreground text-background text-sm font-medium hover:bg-accent hover:text-accent-foreground transition-colors">
                 Book here <ArrowRight className="w-4 h-4" />
               </BookButton>
-              {c.maps ? (
-                <a
-                  href={c.maps}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-1.5 h-10 px-4 rounded-full border border-border text-sm font-medium hover:border-foreground transition-colors"
-                >
-                  Directions <ArrowUpRight className="w-4 h-4" />
-                </a>
-              ) : null}
-            </>
-          )}
+            )}
+            {c.maps ? (
+              <a
+                href={c.maps}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-1.5 h-10 px-4 rounded-full border border-border text-sm font-medium hover:border-foreground transition-colors"
+              >
+                Directions <ArrowUpRight className="w-4 h-4" />
+              </a>
+            ) : null}
+          </>
         </div>
       </div>
     </motion.article>

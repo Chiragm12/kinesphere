@@ -162,6 +162,7 @@ export const centres = [
     services: ["Physiotherapy", "Strength & conditioning", "Sports rehab"],
     maps: "https://maps.app.goo.gl/C5eZq7dd2DbEiQ7E6",
     soon: false,
+    bookWhatsapp: "",
   },
   {
     slug: "adram",
@@ -174,6 +175,7 @@ export const centres = [
     services: ["Pediatric physio", "Motor skills", "Family care"],
     maps: "https://maps.app.goo.gl/sLGXmg8rb33Q8hDJ8",
     soon: false,
+    bookWhatsapp: "",
   },
   {
     slug: "gurgaon",
@@ -181,11 +183,14 @@ export const centres = [
     name: "Golf Course Road",
     area: "Golf Course Road, Gurgaon",
     addr: "Golf Course Road, Gurgaon",
-    focus: "Coming soon",
-    blurb: "Our first centre outside Bangalore. Same team, same system, opening soon.",
+    focus: "Physio + Gym",
+    blurb: "Our first centre outside Bangalore. Same team, same system, with treatment rooms and a performance floor.",
     services: ["Physiotherapy", "Performance training"],
-    maps: "",
-    soon: true,
+    maps: "https://maps.app.goo.gl/BYRhfvq5HwzqbYtN9",
+    soon: false,
+    // "Book here" opens the Kinesphere WhatsApp with this message ready to send.
+    bookWhatsapp:
+      "Hello Kinesphere, I would like to book an appointment at your Golf Course Road centre in Gurgaon. Kindly let me know the available dates and times. Thank you.",
   },
 ] as const;
 

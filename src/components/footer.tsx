@@ -42,7 +42,7 @@ export function Footer() {
               </div>
             </div>
             <p className="hidden lg:block mt-4 text-sm text-white/65 max-w-xs">
-              Where recovery meets performance. Bangalore: PSN &amp; Adram. Gurgaon coming soon.
+              Where recovery meets performance. Bangalore: PSN &amp; Adram. Gurgaon: Golf Course Road.
             </p>
           </div>
 
