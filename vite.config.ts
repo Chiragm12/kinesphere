@@ -21,7 +21,15 @@ export default defineConfig(({ command }) => ({
         client: { files: ["**/server/**"], specifiers: ["server-only"] },
       },
     }),
-    ...(command === "build" ? [nitro({ preset: process.env.NITRO_PRESET || "vercel" })] : []),
+    ...(command === "build"
+      ? [
+          nitro({
+            preset: process.env.NITRO_PRESET || "vercel",
+            // Lets the review videos seek on the Node host (see the file).
+            plugins: ["./src/server/video-range.ts"],
+          }),
+        ]
+      : []),
     viteReact(),
   ],
   resolve: {

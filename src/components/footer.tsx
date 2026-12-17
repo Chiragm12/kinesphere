@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { Facebook, Instagram, Linkedin, MapPin, Phone, Mail, Clock } from "lucide-react";
+import { Instagram, Linkedin, MapPin, Phone, Mail, Clock } from "lucide-react";
 import { centres, SOCIAL } from "@/lib/site-data";
 import wordmark from "@/assets/kinesphere-logo-stacked.png";
 import { Credits } from "@/components/credits";
@@ -26,13 +26,13 @@ export function Footer() {
               <div className="flex gap-2 lg:mt-6 lg:order-last">
                 {[
                   { Icon: Instagram, label: "Kinesphere on Instagram", href: SOCIAL.instagram },
-                  { Icon: Facebook, label: "Kinesphere on Facebook", href: "#" },
                   { Icon: Linkedin, label: "Kinesphere on LinkedIn", href: SOCIAL.linkedin },
                 ].map(({ Icon, label, href }) => (
                   <a
                     key={label}
                     href={href}
-                    {...(href !== "#" ? { target: "_blank", rel: "noreferrer" } : {})}
+                    target="_blank"
+                    rel="noreferrer"
                     aria-label={label}
                     className="w-9 h-9 lg:w-10 lg:h-10 rounded-full border border-white/20 grid place-items-center hover:bg-accent hover:border-accent hover:text-accent-foreground transition"
                   >
