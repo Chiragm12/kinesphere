@@ -28,6 +28,7 @@ import { SymptomPills, ConditionsList, OutcomesSection, ServiceHeroPhoto } from 
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SITE_URL } from "@/lib/site-data";
+import { breadcrumbLd, PHYSIO_CRUMB } from "@/lib/seo";
 
 /* ─────────── global setup ─────────── */
 if (typeof window !== "undefined") {
@@ -76,10 +77,12 @@ export const Route = createFileRoute("/services/neuro-physiotherapy")({
         content:
           "The brain can adapt. The body can relearn. Function can return. Evidence-based neuro rehab in Whitefield, Bangalore.",
       },
+      { property: "og:url", content: `${SITE_URL}/services/neuro-physiotherapy` },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [{ rel: "canonical", href: `${SITE_URL}/services/neuro-physiotherapy` }],
+    scripts: [breadcrumbLd(PHYSIO_CRUMB, { name: "Neuro Physiotherapy", path: "/services/neuro-physiotherapy" })],
   }),
 });
 

@@ -27,6 +27,7 @@ import { SymptomPills, ConditionsList, OutcomesSection, ServiceHeroPhoto } from 
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SITE_URL } from "@/lib/site-data";
+import { breadcrumbLd, PHYSIO_CRUMB } from "@/lib/seo";
 
 /* ─────────── global setup ─────────── */
 if (typeof window !== "undefined") {
@@ -75,10 +76,12 @@ export const Route = createFileRoute("/services/womens-health-physiotherapy")({
         content:
           "You were not built to adjust. You were built to stay strong. Core, pelvic and postural care at every stage of womanhood.",
       },
+      { property: "og:url", content: `${SITE_URL}/services/womens-health-physiotherapy` },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [{ rel: "canonical", href: `${SITE_URL}/services/womens-health-physiotherapy` }],
+    scripts: [breadcrumbLd(PHYSIO_CRUMB, { name: "Women's Health Physiotherapy", path: "/services/womens-health-physiotherapy" })],
   }),
 });
 

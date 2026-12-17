@@ -28,6 +28,7 @@ import { SymptomPills, ConditionsList, OutcomesSection, ServiceHeroPhoto } from 
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SITE_URL } from "@/lib/site-data";
+import { breadcrumbLd, GYM_CRUMB } from "@/lib/seo";
 
 /* ─────────── global setup ─────────── */
 if (typeof window !== "undefined") {
@@ -76,10 +77,12 @@ export const Route = createFileRoute("/services/lifestyle-functional-training")(
         content:
           "Train for life. Move without limits. Fitness that shows up in your real life.",
       },
+      { property: "og:url", content: `${SITE_URL}/services/lifestyle-functional-training` },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [{ rel: "canonical", href: `${SITE_URL}/services/lifestyle-functional-training` }],
+    scripts: [breadcrumbLd(GYM_CRUMB, { name: "Lifestyle & Functional Training", path: "/services/lifestyle-functional-training" })],
   }),
 });
 

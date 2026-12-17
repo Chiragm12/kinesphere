@@ -27,6 +27,7 @@ import { SymptomPills, ConditionsList, OutcomesSection, ServiceHeroPhoto } from 
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SITE_URL } from "@/lib/site-data";
+import { breadcrumbLd, PHYSIO_CRUMB } from "@/lib/seo";
 
 /* ─────────── global setup ─────────── */
 if (typeof window !== "undefined") {
@@ -75,10 +76,12 @@ export const Route = createFileRoute("/services/orthopaedic-physiotherapy")({
         content:
           "Pain is a message. We listen before we treat. Root-cause orthopaedic rehab that restores mobility, strength and confidence.",
       },
+      { property: "og:url", content: `${SITE_URL}/services/orthopaedic-physiotherapy` },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [{ rel: "canonical", href: `${SITE_URL}/services/orthopaedic-physiotherapy` }],
+    scripts: [breadcrumbLd(PHYSIO_CRUMB, { name: "Orthopaedic Physiotherapy", path: "/services/orthopaedic-physiotherapy" })],
   }),
 });
 

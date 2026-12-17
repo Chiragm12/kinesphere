@@ -27,6 +27,7 @@ import { SymptomPills, ConditionsList, OutcomesSection, ServiceHeroPhoto } from 
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SITE_URL } from "@/lib/site-data";
+import { breadcrumbLd, PHYSIO_CRUMB } from "@/lib/seo";
 
 /* ─────────── global setup ─────────── */
 if (typeof window !== "undefined") {
@@ -75,10 +76,12 @@ export const Route = createFileRoute("/services/geriatric-physiotherapy")({
         content:
           "Growing older is inevitable. Growing weaker is not. Fall prevention, joint health and functional independence for seniors.",
       },
+      { property: "og:url", content: `${SITE_URL}/services/geriatric-physiotherapy` },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [{ rel: "canonical", href: `${SITE_URL}/services/geriatric-physiotherapy` }],
+    scripts: [breadcrumbLd(PHYSIO_CRUMB, { name: "Geriatric Physiotherapy", path: "/services/geriatric-physiotherapy" })],
   }),
 });
 

@@ -19,6 +19,7 @@ import { BookingProvider } from "../components/booking-modal";
 import { Toaster } from "../components/ui/sonner";
 import { INTRO_GATE_SCRIPT } from "../components/intro-splash";
 import { isLandingThemePath } from "../lib/theme-scope";
+import { SITE_URL } from "../lib/site-data";
 
 function NotFoundComponent() {
   return (
@@ -90,6 +91,12 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { property: "og:type", content: "website" },
       { property: "og:site_name", content: "Kinesphere" },
       { name: "twitter:card", content: "summary_large_image" },
+      // Default link-preview image (WhatsApp, LinkedIn, X): public/og-image.jpg.
+      { property: "og:image", content: `${SITE_URL}/og-image.jpg` },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "630" },
+      { property: "og:image:alt", content: "The Kinesphere physiotherapy and coaching team" },
+      { name: "twitter:image", content: `${SITE_URL}/og-image.jpg` },
     ],
     links: [
       {

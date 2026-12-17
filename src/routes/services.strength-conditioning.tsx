@@ -28,6 +28,7 @@ import { SymptomPills, ConditionsList, OutcomesSection, ServiceHeroPhoto } from 
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SITE_URL } from "@/lib/site-data";
+import { breadcrumbLd, GYM_CRUMB } from "@/lib/seo";
 
 /* ─────────── global setup ─────────── */
 if (typeof window !== "undefined") {
@@ -76,10 +77,12 @@ export const Route = createFileRoute("/services/strength-conditioning")({
         content:
           "Engineered strength. Enduring performance. Bridging rehabilitation and performance.",
       },
+      { property: "og:url", content: `${SITE_URL}/services/strength-conditioning` },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [{ rel: "canonical", href: `${SITE_URL}/services/strength-conditioning` }],
+    scripts: [breadcrumbLd(GYM_CRUMB, { name: "Strength & Conditioning", path: "/services/strength-conditioning" })],
   }),
 });
 

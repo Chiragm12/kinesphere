@@ -4,6 +4,7 @@ import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { PageHero } from "@/components/page-hero";
 import { Reveal, Stagger } from "@/components/reveal";
 import { gymServices, SITE_URL } from "@/lib/site-data";
+import { breadcrumbLd, GYM_CRUMB } from "@/lib/seo";
 import gymImg from "@/assets/photos/gym-floor.jpg";
 import gymAssessmentImg from "@/assets/photos/gym-assessment.jpg";
 
@@ -11,7 +12,7 @@ export const Route = createFileRoute("/gym")({
   component: GymPage,
   head: () => ({
     meta: [
-      { title: "Gym & Performance Training | Kinesphere Bangalore" },
+      { title: "Gym & Performance Training in Whitefield | Kinesphere" },
       { name: "description", content: "Strength & conditioning, sports-specific training, and lifestyle/functional programs, informed by physiotherapy assessment." },
       { property: "og:title", content: "Kinesphere Gym | Performance Training" },
       { property: "og:description", content: "Strength is protection. Conditioning is freedom." },
@@ -20,6 +21,7 @@ export const Route = createFileRoute("/gym")({
       { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [{ rel: "canonical", href: `${SITE_URL}/gym` }],
+    scripts: [breadcrumbLd(GYM_CRUMB)],
   }),
 });
 

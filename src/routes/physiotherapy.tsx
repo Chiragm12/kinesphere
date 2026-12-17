@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import { PageHero } from "@/components/page-hero";
 import { Reveal, Stagger } from "@/components/reveal";
 import { physioServices, sportsConditions, sportsOutcomes, sportsFaq, SITE_URL } from "@/lib/site-data";
+import { breadcrumbLd, PHYSIO_CRUMB } from "@/lib/seo";
 import physioImg from "@/assets/photos/svc-neuro.jpg";
 import sportsImg from "@/assets/photos/svc-sports.jpg";
 import {
@@ -19,7 +20,7 @@ export const Route = createFileRoute("/physiotherapy")({
   component: PhysioPage,
   head: () => ({
     meta: [
-      { title: "Physiotherapy in Bangalore | Kinesphere" },
+      { title: "Physiotherapy in Whitefield, Bangalore | Kinesphere" },
       { name: "description", content: "Evidence-based physiotherapy in Whitefield, Bangalore. Neuro, sports, pediatric, women's health, geriatric and orthopaedic rehab." },
       { property: "og:title", content: "Physiotherapy | Kinesphere Bangalore" },
       { property: "og:description", content: "Where recovery meets performance. The clinical side." },
@@ -28,6 +29,7 @@ export const Route = createFileRoute("/physiotherapy")({
       { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [{ rel: "canonical", href: `${SITE_URL}/physiotherapy` }],
+    scripts: [breadcrumbLd(PHYSIO_CRUMB)],
   }),
 });
 

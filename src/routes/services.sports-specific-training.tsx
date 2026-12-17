@@ -28,6 +28,7 @@ import { SymptomPills, ConditionsList, OutcomesSection, ServiceHeroPhoto } from 
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SITE_URL } from "@/lib/site-data";
+import { breadcrumbLd, GYM_CRUMB } from "@/lib/seo";
 
 /* ─────────── global setup ─────────── */
 if (typeof window !== "undefined") {
@@ -76,10 +77,12 @@ export const Route = createFileRoute("/services/sports-specific-training")({
         content:
           "Train for your sport. Not just fitness. Programs designed around your sport's unique demands.",
       },
+      { property: "og:url", content: `${SITE_URL}/services/sports-specific-training` },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [{ rel: "canonical", href: `${SITE_URL}/services/sports-specific-training` }],
+    scripts: [breadcrumbLd(GYM_CRUMB, { name: "Sports Specific Training", path: "/services/sports-specific-training" })],
   }),
 });
 

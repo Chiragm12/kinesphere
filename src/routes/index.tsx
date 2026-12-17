@@ -51,7 +51,7 @@ export const Route = createFileRoute("/")({
   component: Home,
   head: () => ({
     meta: [
-      { title: "Kinesphere: Recovery meets Performance | Bangalore" },
+      { title: "Physiotherapy & Sports Rehab in Whitefield | Kinesphere" },
       { name: "description", content: "Kinesphere is a physiotherapy & performance studio with centres at PSN and Adram in Bangalore and on Golf Course Road, Gurgaon. Rehab, sports physio, and strength coaching, one thoughtful team." },
       { property: "og:title", content: "Kinesphere: Recovery meets Performance" },
       { property: "og:description", content: "Most clinics fix pain. Most gyms push hard. We do both, thoughtfully." },
