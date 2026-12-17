@@ -1,7 +1,6 @@
 /** Canonical public origin. Change when a custom domain goes live (also
     update public/robots.txt and public/sitemap.xml). */
-// Temporary: switch back to "https://www.kinesphere.in" once that domain is live on Vercel.
-export const SITE_URL = "https://kinesphere.vercel.app";
+export const SITE_URL = "https://kinesphere.in";
 
 /** Google Apps Script web-app URL that receives every website form and files
     it into the enquiries Google Sheet (setup: integrations/google-sheets/README.md).

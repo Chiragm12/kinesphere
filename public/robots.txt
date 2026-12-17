@@ -5,4 +5,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://kinesphere.vercel.app/sitemap.xml
+Sitemap: https://kinesphere.in/sitemap.xml
